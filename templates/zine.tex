@@ -1,0 +1,86 @@
+\documentclass[10pt,oneside]{article}
+
+% --- Page Geometry: A5 Portrait ---
+\usepackage[
+  paperwidth=148mm,
+  paperheight=210mm,
+  top=20mm,
+  bottom=20mm,
+  left=18mm,
+  right=18mm,
+  footskip=10mm
+]{geometry}
+
+% --- Typography & Fonts (XeLaTeX) ---
+\usepackage{fontspec}
+$if(mainfont)$
+  \setmainfont{$mainfont$}[$for(mainfontoptions)$$mainfontoptions$$sep$,$endfor$]
+$else$
+  % Fallback font if not specified
+$endif$
+
+% --- Graphics ---
+\usepackage{graphicx}
+
+% --- Minimal Page Numbering ---
+\pagestyle{plain}
+
+% --- Paragraph & Spacing Rhythm ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6\baselineskip}
+
+% --- Literary Blockquote / Dialogue Styling ---
+\usepackage{etoolbox}
+\renewenvironment{quote}{%
+  \list{}{%
+    \leftmargin=1.2em
+    \rightmargin=0pt
+    \topsep=0.3\baselineskip
+    \partopsep=0pt
+    \parsep=0.4\baselineskip
+    \itemsep=0pt
+  }%
+  \item\relax
+}{%
+  \endlist
+}
+
+% --- Configurable Mus Symbol Separator ---
+\newlength{\musdividertop}
+\newlength{\musdividerbottom}
+\newlength{\musdividerheight}
+
+\setlength{\musdividertop}{1.6\baselineskip}
+\setlength{\musdividerbottom}{1.6\baselineskip}
+\setlength{\musdividerheight}{0.42cm}
+
+\newcommand{\musdivider}{%
+  \par\vspace{\musdividertop}%
+  \noindent\begin{center}%
+    \includegraphics[height=\musdividerheight, keepaspectratio]{assets/mus-symbol.pdf}%
+  \end{center}%
+  \vspace{\musdividerbottom}\par%
+}
+
+% --- Pandoc Compatibility Defines ---
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}%
+}
+
+% --- Document Content ---
+\begin{document}
+
+$if(title)$
+{\centering
+  {\LARGE \textbf{$title$}}\par
+  $if(subtitle)$
+    \vspace{0.5\baselineskip}
+    {\large \textit{$subtitle$}}\par
+  $endif$
+  \vspace{2\baselineskip}
+}
+$endif$
+
+$body$
+
+\end{document}

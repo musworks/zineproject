@@ -1,0 +1,27 @@
+# Output files (generated PDFs and DOCXs)
+output/*.pdf
+output/*.docx
+!output/.gitkeep
+
+# Raw manuscripts (private archive / unprocessed imports)
+raw_manuscripts/
+raw/
+
+# LaTeX auxiliary files (if compiled directly)
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+
+# Windows system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor & OS temporary files
+.vscode/
+.idea/
+*.swp
+*~
