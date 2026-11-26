@@ -1,47 +1,227 @@
-\documentclass[10pt,oneside]{article}
+\documentclass[10pt,$if(oneside)$oneside$else$twoside$endif$]{article}
 
-% --- Page Geometry: A5 Portrait ---
+% =============================================================================
+% Musworks — Experimental Literary Zine (B6 ISO Print Template)
+% =============================================================================
+
+% --- Page Geometry: B6 ISO (125 x 176 mm), Mirrored Margins, Optional Bleed ---
+$if(bleed)$
 \usepackage[
-  paperwidth=148mm,
-  paperheight=210mm,
-  top=20mm,
-  bottom=20mm,
-  left=18mm,
-  right=18mm,
-  footskip=10mm
+  paperwidth=\dimexpr 125mm + 2\dimexpr $bleed$\relax\relax,
+  paperheight=\dimexpr 176mm + 2\dimexpr $bleed$\relax\relax,
+  layoutsize={125mm,176mm},
+  layoutoffset={$bleed$,$bleed$},
+  $if(cropmarks)$showcrop,$endif$
+  inner=16mm,
+  outer=12mm,
+  top=14mm,
+  bottom=17mm,
+  footskip=8mm,
+  headsep=5mm
 ]{geometry}
+$else$
+\usepackage[
+  paperwidth=125mm,
+  paperheight=176mm,
+  inner=16mm,
+  outer=12mm,
+  top=14mm,
+  bottom=17mm,
+  footskip=8mm,
+  headsep=5mm
+]{geometry}
+$endif$
+
+% --- Monochrome Print System (Strict Black & Grayscale Only) ---
+\usepackage{xcolor}
+\definecolor{zineink}{gray}{0}
+\definecolor{zinemuted}{gray}{0.38}
+\definecolor{zinerule}{gray}{0.75}
 
 % --- Typography & Fonts (XeLaTeX) ---
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb}
+\usepackage{microtype}
+
+% Reading Typeface: Literata (default) or Spectral (optional alternative)
 $if(mainfont)$
   \setmainfont{$mainfont$}[$for(mainfontoptions)$$mainfontoptions$$sep$,$endfor$]
 $else$
-  % Fallback font if not specified
+  $if(reading-font)$
+    \IfFileExists{fonts/$reading-font$-Regular.ttf}{%
+      \setmainfont{$reading-font$}[
+        Path = fonts/,
+        Extension = .ttf,
+        UprightFont = *-Regular,
+        ItalicFont = *-Italic,
+        BoldFont = *-Bold,
+        BoldItalicFont = *-BoldItalic
+      ]%
+    }{%
+      \setmainfont{$reading-font$}%
+    }
+  $else$
+    \IfFileExists{fonts/Literata-Regular.ttf}{%
+      \setmainfont{Literata}[
+        Path = fonts/,
+        Extension = .ttf,
+        UprightFont = *-Regular,
+        ItalicFont = *-Italic,
+        BoldFont = *-Bold,
+        BoldItalicFont = *-BoldItalic
+      ]%
+    }{%
+      \IfFontExistsTF{Literata}{\setmainfont{Literata}}{\setmainfont{Georgia}}%
+    }
+  $endif$
 $endif$
 
-% --- Graphics ---
+% Display Typeface: Cormorant Garamond
+$if(displayfont)$
+  \newfontfamily\displayfont{$displayfont$}
+$else$
+  \IfFileExists{fonts/CormorantGaramond-Regular.ttf}{%
+    \newfontfamily\displayfont{Cormorant Garamond}[
+      Path = fonts/,
+      Extension = .ttf,
+      UprightFont = *-Regular,
+      ItalicFont = *-Italic,
+      BoldFont = *-Bold,
+      BoldItalicFont = *-BoldItalic
+    ]%
+  }{%
+    \IfFontExistsTF{Cormorant Garamond}{\newfontfamily\displayfont{Cormorant Garamond}}{\newfontfamily\displayfont{Garamond}}%
+  }
+$endif$
+
+% Utility Typeface: Karla
+$if(utilityfont)$
+  \setsansfont{$utilityfont$}
+  \newfontfamily\utilityfont{$utilityfont$}
+$else$
+  \IfFileExists{fonts/Karla-Regular.ttf}{%
+    \setsansfont{Karla}[
+      Path = fonts/,
+      Extension = .ttf,
+      UprightFont = *-Regular,
+      ItalicFont = *-Italic,
+      BoldFont = *-Bold,
+      BoldItalicFont = *-BoldItalic
+    ]%
+    \newfontfamily\utilityfont{Karla}[
+      Path = fonts/,
+      Extension = .ttf,
+      UprightFont = *-Regular,
+      ItalicFont = *-Italic,
+      BoldFont = *-Bold,
+      BoldItalicFont = *-BoldItalic
+    ]%
+  }{%
+    \IfFontExistsTF{Karla}{%
+      \setsansfont{Karla}%
+      \newfontfamily\utilityfont{Karla}%
+    }{%
+      \setsansfont{Arial}%
+      \newfontfamily\utilityfont{Arial}%
+    }%
+  }
+$endif$
+
+% --- Base Type Scale & Leading (Literata 9.75pt / 14.25pt) ---
+\makeatletter
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{9.75pt}{14.25pt}%
+  \abovedisplayskip 8pt plus 2pt minus 4pt%
+  \abovedisplayshortskip 4pt plus 2pt%
+  \belowdisplayshortskip 6pt plus 2pt minus 2pt%
+  \belowdisplayskip \abovedisplayskip%
+  \let\@listi\@listI%
+}
+\makeatother
+\normalsize
+
+% Semantic Type Helpers
+\newcommand{\zinecovertitlefont}{\displayfont\fontsize{34pt}{38pt}\selectfont}
+\newcommand{\zinechaptertitlefont}{\displayfont\fontsize{26pt}{30pt}\selectfont}
+\newcommand{\zinesectiontitlefont}{\displayfont\fontsize{16pt}{20pt}\selectfont}
+\newcommand{\zinesubtitlefont}{\displayfont\itshape\fontsize{13pt}{17pt}\selectfont}
+\newcommand{\zinemetafont}{\utilityfont\fontsize{8.5pt}{11pt}\selectfont}
+\newcommand{\zinecaptionfont}{\utilityfont\fontsize{8pt}{10.5pt}\selectfont}
+\newcommand{\zinefoliofont}{\utilityfont\fontsize{8pt}{10pt}\selectfont}
+
+% --- Graphics & Spacing Utilities ---
 \usepackage{graphicx}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{ragged2e}
 
-% --- Minimal Page Numbering ---
-\pagestyle{plain}
+% --- Section Headings (Display & Utility Hierarchy) ---
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand{\section}[1]{%
+  \par\needspace{4\baselineskip}%
+  \vspace{1.6\baselineskip}%
+  {\noindent\zinesectiontitlefont\color{zineink} #1\par}%
+  \vspace{0.6\baselineskip}%
+  \@afterindentfalse\@afterheading%
+}
+\renewcommand{\subsection}[1]{%
+  \par\needspace{3\baselineskip}%
+  \vspace{1.2\baselineskip}%
+  {\noindent\displayfont\fontsize{13pt}{17pt}\selectfont\color{zineink} #1\par}%
+  \vspace{0.4\baselineskip}%
+  \@afterindentfalse\@afterheading%
+}
+\renewcommand{\subsubsection}[1]{%
+  \par\needspace{2\baselineskip}%
+  \vspace{0.9\baselineskip}%
+  {\noindent\zinemetafont\color{zinemuted}\MakeUppercase{#1}\par}%
+  \vspace{0.3\baselineskip}%
+  \@afterindentfalse\@afterheading%
+}
+\makeatother
 
-% --- Paragraph & Spacing Rhythm ---
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.6\baselineskip}
+% --- Alignment & Paragraph Rhythm (Left-Aligned Default) ---
+\setlength{\RaggedRightRightskip}{0pt plus 2.5em}
+\setlength{\RaggedRightParindent}{3mm}
+\setlength{\parindent}{3mm}
+\setlength{\parskip}{0pt}
+\RaggedRight
+
+% --- Restrained Page Furniture (Karla 8pt) ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+$if(no-pagenumbers)$
+  \pagestyle{empty}
+$else$
+  \fancyfoot[LE]{\zinefoliofont\color{zinemuted}\thepage}
+  \fancyfoot[RO]{\zinefoliofont\color{zinemuted}\thepage}
+  $if(publication)$
+    \fancyfoot[RE]{\zinefoliofont\color{zinemuted}$publication$}
+  $endif$
+  $if(section-label)$
+    \fancyfoot[LO]{\zinefoliofont\color{zinemuted}$section-label$}
+  $elseif(title)$
+    \fancyfoot[LO]{\zinefoliofont\color{zinemuted}$title$}
+  $endif$
+$endif$
 
 % --- Literary Blockquote / Dialogue Styling ---
-\usepackage{etoolbox}
 \renewenvironment{quote}{%
   \list{}{%
     \leftmargin=1.2em
     \rightmargin=0pt
-    \topsep=0.3\baselineskip
+    \topsep=0.35\baselineskip
     \partopsep=0pt
-    \parsep=0.4\baselineskip
+    \parsep=0.45\baselineskip
     \itemsep=0pt
+    \listparindent=0pt
   }%
-  \item\relax
+  \item\relax\RaggedRight
 }{%
   \endlist
 }
@@ -53,7 +233,7 @@ $endif$
 
 \setlength{\musdividertop}{1.6\baselineskip}
 \setlength{\musdividerbottom}{1.6\baselineskip}
-\setlength{\musdividerheight}{0.42cm}
+\setlength{\musdividerheight}{0.38cm}
 
 \newcommand{\musdivider}{%
   \par\vspace{\musdividertop}%
@@ -63,25 +243,169 @@ $endif$
   \vspace{\musdividerbottom}\par%
 }
 
+% =============================================================================
+% Four Editorial Layout Modes
+% =============================================================================
+
+% A. Standard Prose
+\newenvironment{zineprose}{%
+  \par\begingroup%
+  \rmfamily\normalsize%
+  \setlength{\RaggedRightParindent}{3mm}%
+  \setlength{\parindent}{3mm}%
+  \setlength{\parskip}{0pt}%
+  \RaggedRight%
+}{%
+  \par\endgroup%
+}
+
+% B. Experimental Dialogue (optional gap argument, default 0.65\baselineskip)
+\newenvironment{zinedialogue}[1][0.65\baselineskip]{%
+  \par\begingroup%
+  \rmfamily\normalsize%
+  \setlength{\RaggedRightParindent}{0pt}%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{#1}%
+  \RaggedRight%
+  \renewenvironment{quote}{%
+    \list{}{%
+      \leftmargin=0em
+      \rightmargin=0pt
+      \topsep=0pt
+      \partopsep=0pt
+      \parsep=#1
+      \itemsep=0pt
+      \listparindent=0pt
+    }%
+    \item\relax\RaggedRight
+  }{\endlist}%
+}{%
+  \par\endgroup%
+}
+
+% C. Fragment Layout (optional top vspace, default 0pt)
+\newenvironment{zinefragment}[1][0pt]{%
+  \par\begingroup%
+  \needspace{4\baselineskip}%
+  \ifdim #1>0pt\relax\vspace*{#1}\fi%
+  \rmfamily\normalsize%
+  \setlength{\RaggedRightParindent}{0pt}%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{1.0\baselineskip}%
+  \RaggedRight%
+}{%
+  \par\endgroup%
+}
+
+% Vertical spacer helper for experimental layouts
+\newcommand{\zinegap}[1][1.5\baselineskip]{\par\vspace*{#1}}
+
+% D. Chapter Opener
+% Usage: \zinechapteropener{label}{title}{subtitle}{intro}{offset}
+\newcommand{\zinechapteropener}[5]{%
+  \clearpage%
+  $if(opener-folio)$
+  $else$
+    \thispagestyle{empty}%
+  $endif$
+  \begingroup%
+  \setlength{\RaggedRightParindent}{0pt}%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \RaggedRight%
+  \ifstrempty{#5}{\vspace*{0.16\textheight}}{\vspace*{#5}}%
+  \ifstrempty{#1}{}{%
+    {\zinemetafont\color{zinemuted}\MakeUppercase{#1}\par}%
+    \vspace{0.6\baselineskip}%
+  }%
+  {\zinechaptertitlefont\color{zineink}#2\par}%
+  \ifstrempty{#3}{}{%
+    \vspace{0.55\baselineskip}%
+    {\zinesubtitlefont\color{zinemuted}#3\par}%
+  }%
+  \ifstrempty{#4}{}{%
+    \vspace{1.2\baselineskip}%
+    {\rmfamily\fontsize{9pt}{13pt}\selectfont\color{zinemuted}#4\par}%
+  }%
+  \vspace{2.2\baselineskip}%
+  \endgroup%
+}
+
 % --- Pandoc Compatibility Defines ---
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}%
 }
+\providecommand{\passthrough}[1]{#1}
 
-% --- Document Content ---
+% =============================================================================
+% Document Content
+% =============================================================================
 \begin{document}
+\color{zineink}
 
 $if(title)$
-{\centering
-  {\LARGE \textbf{$title$}}\par
-  $if(subtitle)$
-    \vspace{0.5\baselineskip}
-    {\large \textit{$subtitle$}}\par
+  $if(layout)$
+    $if(chapter-opener)$
+      \zinechapteropener{$if(label)$$label$$endif$}{$title$}{$if(subtitle)$$subtitle$$endif$}{$if(intro)$$intro$$endif$}{$if(opener-offset)$$opener-offset$$endif$}
+    $else$
+      % Default editorial title block
+      \thispagestyle{empty}
+      \begingroup
+      \setlength{\RaggedRightParindent}{0pt}
+      \setlength{\parindent}{0pt}
+      \RaggedRight
+      \vspace*{$if(opener-offset)$$opener-offset$$else$0.08\textheight$endif$}
+      $if(label)$
+        {\zinemetafont\color{zinemuted}\MakeUppercase{$label$}\par}
+        \vspace{0.5\baselineskip}
+      $endif$
+      {\zinechaptertitlefont\color{zineink}$title$\par}
+      $if(subtitle)$
+        \vspace{0.45\baselineskip}
+        {\zinesubtitlefont\color{zinemuted}$subtitle$\par}
+      $endif$
+      $if(intro)$
+        \vspace{1.0\baselineskip}
+        {\rmfamily\fontsize{9pt}{13pt}\selectfont\color{zinemuted}$intro$\par}
+      $endif$
+      \vspace{1.8\baselineskip}
+      \endgroup
+    $endif$
+  $else$
+    \thispagestyle{empty}
+    \begingroup
+    \setlength{\RaggedRightParindent}{0pt}
+    \setlength{\parindent}{0pt}
+    \RaggedRight
+    \vspace*{$if(opener-offset)$$opener-offset$$else$0.08\textheight$endif$}
+    $if(label)$
+      {\zinemetafont\color{zinemuted}\MakeUppercase{$label$}\par}
+      \vspace{0.5\baselineskip}
+    $endif$
+    {\zinechaptertitlefont\color{zineink}$title$\par}
+    $if(subtitle)$
+      \vspace{0.45\baselineskip}
+      {\zinesubtitlefont\color{zinemuted}$subtitle$\par}
+    $endif$
+    $if(intro)$
+      \vspace{1.0\baselineskip}
+      {\rmfamily\fontsize{9pt}{13pt}\selectfont\color{zinemuted}$intro$\par}
+    $endif$
+    \vspace{1.8\baselineskip}
+    \endgroup
   $endif$
-  \vspace{2\baselineskip}
-}
 $endif$
 
-$body$
+$if(layout)$
+  $if(doc-layout-env)$
+    \begin{$doc-layout-env$}
+    $body$
+    \end{$doc-layout-env$}
+  $else$
+    $body$
+  $endif$
+$else$
+  $body$
+$endif$
 
 \end{document}

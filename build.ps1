@@ -2,8 +2,8 @@
 .SYNOPSIS
     Build script for Musnotes Experimental Zine.
 .DESCRIPTION
-    Compiles Markdown manuscripts into A5 print-ready PDF (via Pandoc + XeLaTeX)
-    and/or Word DOCX for editorial review.
+    Compiles Markdown manuscripts into B6 ISO (125 x 176 mm) print-ready PDF
+    (via Pandoc + XeLaTeX) and/or Word DOCX for editorial review.
 .PARAMETER Manuscript
     Path to the Markdown manuscript file. Default: manuscripts/test_divider.md
 .PARAMETER Format
@@ -27,6 +27,7 @@ $ProjectRoot = $PSScriptRoot
 $OutputDir = Join-Path $ProjectRoot "output"
 $TemplatePath = Join-Path $ProjectRoot "templates\zine.tex"
 $FilterPath = Join-Path $ProjectRoot "filters\mus-divider.lua"
+$LayoutFilterPath = Join-Path $ProjectRoot "filters\zine-layouts.lua"
 $SvgSource = Join-Path $ProjectRoot "assets\mus-symbol.svg"
 $PdfSymbol = Join-Path $ProjectRoot "assets\mus-symbol.pdf"
 
@@ -60,6 +61,7 @@ if ($Format -eq "pdf" -or $Format -eq "all") {
     pandoc $Manuscript `
         -o $PdfOutput `
         --template=$TemplatePath `
+        --lua-filter=$LayoutFilterPath `
         --lua-filter=$FilterPath `
         --pdf-engine=xelatex
 
@@ -76,6 +78,7 @@ if ($Format -eq "docx" -or $Format -eq "all") {
     Write-Host "[docx] Compiling $Manuscript -> $DocxOutput..." -ForegroundColor Blue
     pandoc $Manuscript `
         -o $DocxOutput `
+        --lua-filter=$LayoutFilterPath `
         --lua-filter=$FilterPath
 
     if ($LASTEXITCODE -eq 0) {
