@@ -20,7 +20,7 @@ param(
 )
 
 # Ensure Environment PATH includes Pandoc, MiKTeX, and Chocolatey
-$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User") + ";C:\Program Files\MiKTeX\miktex\bin\x64;C:\ProgramData\chocolatey\bin"
+$env:Path = "C:\Users\justf\AppData\Local\Programs\Zettlr\resources;C:\Program Files\MiKTeX\miktex\bin\x64;" + [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User") + ";C:\ProgramData\chocolatey\bin"
 
 # Project paths
 $ProjectRoot = $PSScriptRoot
