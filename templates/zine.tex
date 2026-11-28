@@ -81,7 +81,7 @@ $if(displayfont)$
   \newfontfamily\displayfont{$displayfont$}
 $else$
   \IfFileExists{fonts/CormorantGaramond-Regular.ttf}{%
-    \newfontfamily\displayfont{Cormorant Garamond}[
+    \newfontfamily\displayfont{CormorantGaramond}[
       Path = fonts/,
       Extension = .ttf,
       UprightFont = *-Regular,
@@ -90,7 +90,7 @@ $else$
       BoldItalicFont = *-BoldItalic
     ]%
   }{%
-    \IfFontExistsTF{Cormorant Garamond}{\newfontfamily\displayfont{Cormorant Garamond}}{\newfontfamily\displayfont{Garamond}}%
+    \IfFontExistsTF{CormorantGaramond}{\newfontfamily\displayfont{CormorantGaramond}}{\newfontfamily\displayfont{Garamond}}%
   }
 $endif$
 
@@ -161,14 +161,14 @@ $endif$
 \renewcommand{\section}[1]{%
   \par\needspace{4\baselineskip}%
   \vspace{1.6\baselineskip}%
-  {\noindent\zinesectiontitlefont\color{zineink} #1\par}%
+  {\noindent\zinesectiontitlefont\hyphenpenalty=10000\exhyphenpenalty=10000\color{zineink} #1\par}%
   \vspace{0.6\baselineskip}%
   \@afterindentfalse\@afterheading%
 }
 \renewcommand{\subsection}[1]{%
   \par\needspace{3\baselineskip}%
   \vspace{1.2\baselineskip}%
-  {\noindent\displayfont\fontsize{13pt}{17pt}\selectfont\color{zineink} #1\par}%
+  {\noindent\displayfont\fontsize{13pt}{17pt}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000\color{zineink} #1\par}%
   \vspace{0.4\baselineskip}%
   \@afterindentfalse\@afterheading%
 }
@@ -318,7 +318,7 @@ $endif$
     {\zinemetafont\color{zinemuted}\MakeUppercase{#1}\par}%
     \vspace{0.6\baselineskip}%
   }%
-  {\zinechaptertitlefont\color{zineink}#2\par}%
+  {\zinechaptertitlefont\hyphenpenalty=10000\exhyphenpenalty=10000\color{zineink}#2\par}%
   \ifstrempty{#3}{}{%
     \vspace{0.55\baselineskip}%
     {\zinesubtitlefont\color{zinemuted}#3\par}%
@@ -344,34 +344,10 @@ $endif$
 \color{zineink}
 
 $if(title)$
-  $if(layout)$
-    $if(chapter-opener)$
-      \zinechapteropener{$if(label)$$label$$endif$}{$title$}{$if(subtitle)$$subtitle$$endif$}{$if(intro)$$intro$$endif$}{$if(opener-offset)$$opener-offset$$endif$}
-    $else$
-      % Default editorial title block
-      \thispagestyle{empty}
-      \begingroup
-      \setlength{\RaggedRightParindent}{0pt}
-      \setlength{\parindent}{0pt}
-      \RaggedRight
-      \vspace*{$if(opener-offset)$$opener-offset$$else$0.08\textheight$endif$}
-      $if(label)$
-        {\zinemetafont\color{zinemuted}\MakeUppercase{$label$}\par}
-        \vspace{0.5\baselineskip}
-      $endif$
-      {\zinechaptertitlefont\color{zineink}$title$\par}
-      $if(subtitle)$
-        \vspace{0.45\baselineskip}
-        {\zinesubtitlefont\color{zinemuted}$subtitle$\par}
-      $endif$
-      $if(intro)$
-        \vspace{1.0\baselineskip}
-        {\rmfamily\fontsize{9pt}{13pt}\selectfont\color{zinemuted}$intro$\par}
-      $endif$
-      \vspace{1.8\baselineskip}
-      \endgroup
-    $endif$
+  $if(chapter-opener)$
+    \zinechapteropener{$if(label)$$label$$endif$}{$title$}{$if(subtitle)$$subtitle$$endif$}{$if(intro)$$intro$$endif$}{$if(opener-offset)$$opener-offset$$endif$}
   $else$
+    % Default editorial title block
     \thispagestyle{empty}
     \begingroup
     \setlength{\RaggedRightParindent}{0pt}
@@ -382,7 +358,7 @@ $if(title)$
       {\zinemetafont\color{zinemuted}\MakeUppercase{$label$}\par}
       \vspace{0.5\baselineskip}
     $endif$
-    {\zinechaptertitlefont\color{zineink}$title$\par}
+    {\zinechaptertitlefont\hyphenpenalty=10000\exhyphenpenalty=10000\color{zineink}$title$\par}
     $if(subtitle)$
       \vspace{0.45\baselineskip}
       {\zinesubtitlefont\color{zinemuted}$subtitle$\par}

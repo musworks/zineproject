@@ -12,7 +12,7 @@ Proyek ini adalah sebuah proyek kurasi editorial dan rekayasa tata letak cetak (
 
 ### Filosofi Desain
 
-* **Ekonomis & Taktil**: Dioptimalkan untuk cetak hitam-putih (*black & white*) pada kertas *bookpaper* ~57 gsm, format A5 portrait, dengan jilid *perfect binding*.
+* **Ekonomis & Taktil**: Dioptimalkan untuk cetak hitam-putih (*black & white*) pada kertas *bookpaper* ~57 gsm, format B6 portrait (125 × 176 mm), dengan jilid *perfect binding*.
 * **Markdown Murni**: Naskah ditulis menggunakan Markdown standar (kompatibel dengan Zettlr) tanpa polusi kode LaTeX rumit atau *shortcode* web.
 
 ---
@@ -29,11 +29,11 @@ Alur kerja dirancang agar reproduktif (*reproducible*) dari berkas teks mentah h
         │                       │
         │               (Ubah '---' -> \musdivider)
         ▼                       ▼
-  [ XeLaTeX ] ◄─── [ Template A5: templates/zine.tex ]
+  [ XeLaTeX ] ◄─── [ Template B6: templates/zine.tex ]
         │                       │
         │             (Sematkan mus-symbol.pdf)
         ▼
-[ PDF Siap Cetak (A5) ] & [ DOCX untuk Editorial Review ]
+[ PDF Siap Cetak (B6) ] & [ DOCX untuk Editorial Review ]
 ```
 
 ### Mekanisme Pemisah Vektor (`mus-symbol`)
@@ -58,7 +58,7 @@ zineproject/
 ├── filters/              # Filter Pandoc
 │   └── mus-divider.lua   # Transformasi elemen AST Markdown
 ├── templates/            # Template tata letak
-│   └── zine.tex          # Template A5 XeLaTeX
+│   └── zine.tex          # Template B6 XeLaTeX
 ├── output/               # Hasil kompilasi (PDF & DOCX)
 ├── sebelum_13_00.md      # Contoh naskah mentah asli
 ├── build.ps1             # Skrip otomatisasi build satu perintah (PowerShell)
@@ -109,7 +109,7 @@ Cukup jalankan skrip build di PowerShell:
 Jika ingin menjalankan Pandoc secara langsung:
 
 ```powershell
-# Ekspor ke PDF A5:
+# Ekspor ke PDF B6:
 pandoc manuscripts/test_divider.md `
   -o output/buku.pdf `
   --template=templates/zine.tex `
