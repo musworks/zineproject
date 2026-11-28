@@ -6,6 +6,8 @@ output/*.docx
 # Raw manuscripts (private archive / unprocessed imports)
 raw_manuscripts/
 raw/
+manuscripts/format_hibrida_master.md
+manuscripts/percobaanFormatHibrida/
 
 # LaTeX auxiliary files (if compiled directly)
 *.aux
